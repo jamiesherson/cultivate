@@ -1,0 +1,7 @@
+# v0.3 test procedure
+
+In a fresh session choose supervising teacher, D-001, week 2. Open Meaningful choice and mark reviewed. Submit a wrong answer followed by the correct answer. In the weekly check-in submit Yes, then revise to No and select Time constraints. Simulate baseline and post questionnaires. Switch to PST D-001, submit Not applicable for week 2, and simulate baseline/post. Switch PST to D-002 and submit Yes. Switch to comparison mentor D-003, verify intervention resources are not offered and submit Yes in neutral check-in. Open researcher dashboard.
+
+Expected metrics, in dashboard order: 1/8, 1/8, 0/1, 0/8, 0/8, 4/24, 2/6, 1/3. Participant-week export has 24 rows and survey export has 6. Raw events CSV contains 13 rows with unique IDs; the revised response references its original. D-001 ST week 2 has first attempt incorrect, any correct, core completed, latest response No. Comparison mentor has blank core fields. Filter D-001 weekly check-ins: 3 events (two mentor submissions, one PST submission). Survey timepoints have blank placement_week. Reset clears events and leaves scheduled denominator rows intact.
+
+This workflow passed in the combined preview in Chromium at 390px width. Separate scripts passed Node syntax checks. The GitHub-hosted version needs acceptance testing after upload. This is not a security audit, formal accessibility assessment or cross-browser certification.

@@ -1,23 +1,21 @@
-# Cultivate v0.2 — development notes
+# Cultivate v0.3 — Research measurement architecture
 
-## Run locally
-Open index.html from the extracted project folder in a browser. No build step, dependency, account or server required. Alternatively serve the directory using `python3 -m http.server 8000`.
+## Running the demonstration
+Open index.html in a browser or serve the repository root with GitHub Pages. No package install, build step or external service is required. Scripts are loaded in order: resources.js, research.js, app.js. The preview HTML embeds these same files for convenient local inspection. The design is carried over from v0.2; the research dashboard is now calculated from session events instead of fixed fictional cohort totals.
 
-## Deploy to GitHub Pages
-Upload the contents of this folder to the existing repository root (not the folder itself or ZIP). Retain the main/root Pages configuration. No Jekyll configuration required. All asset paths are relative. Keep v0.1 release unchanged.
+## Scope and safety
+This is a public, synthetic-only prototype. Portal and dyad switches are not authentication or authorisation. Every fictional participant has four planned weeks; two dyads are in the intervention arm and one in the comparison arm. This allocation and the sample size are demonstrations, not study decisions. The comparison mentor cannot access intervention resources through normal UI navigation but all code is public. No responses are transmitted or persisted. Refresh or reset clears the session. No real identities, survey answers, secrets or school data should be entered. The intervention content, questions, completion rule and denominators are provisional, not validated measures or protocol decisions.
 
-## Source structure
-- index.html: accessible page shell and branding
-- assets/styles.css: responsive visual system
-- assets/favicon.svg: brand mark
-- js/resources.js: sample resources, weekly sequence and fictional cohort fixture
-- js/app.js: navigation, interaction state, event capture and exports
+## Change summary
+- Independent fictional identities and linked dyads, with arm-aware resource availability.
+- Structured event schema and unique session/event IDs; event timestamps distinct from placement-week indices.
+- Repeat knowledge attempts preserved; first attempt and eventual success separately derived.
+- One current check-in per participant-week; edits append a new event referencing its predecessor.
+- Baseline/post completion placeholders for both roles, with timepoints independent of placement week.
+- Dashboard, fidelity matrix and three full CSV exports computed from the same raw events.
+- Missing, not applicable, partial and full enactment separated. No clinical or motivational outcomes inferred.
 
-## Changes from v0.1
-Public landing page, consistent brand, mobile bottom navigation, mentor and PST portals retained, trend chart with data table, filterable event log, knowledge-check and survey metrics, deduplicated simulated survey completion, modular source.
+See MEASUREMENT.md for definitions and TESTING.md for the test procedure.
 
-## Data boundaries
-Fictional cohort metrics are fixed and independent of in-memory interaction events. Export includes all events, even when the display is filtered. Updated check-ins are separate events; current role-week counts reflect the latest response. Views, reviews, correct answers and reported enactment are not equivalent. All state resets on refresh. No backend, authentication, network tracking or real research questionnaires. Role switching is not access control.
-
-## Future research requirements
-Before any participant use: confirm institutionally approved hosting, IP, HREC and school approvals; implement server-side access control, consent/withdrawal, validated event capture, identifier mapping, data retention and backups. Integrate REDCap only with approved server-side credentials. Final content, dose and progression criteria depend on Studies 1 and 2. Test accessibility, security and usability.
+## Production blockers
+ACU-approved hosting, authorisation and authentication, database, server-side event validation and timestamps, durable audit trail, idempotency, consent, participant withdrawal, retention, access separation, REDCap integration and independent ethics/security/accessibility review are required. The client-side event array is not tamper-evident or a trustworthy production audit log. Do not deploy it for Study 3 participants. The future protocol must define enrolment, eligible weeks, exposure and dose, comparison conditions, allocation, dropout, timing windows, measurement instruments, uncertainty and feasibility progression rules. Source version and intervention resource version should be recorded separately, with a release/commit hash in production. Confirm IP/publication permission before publishing code or unpublished intervention materials. Do not commit real research records or credentials to GitHub.
